@@ -12,6 +12,8 @@ h1{font-size:17px;letter-spacing:.16em}p{color:#555}
 <h1>WALNUT &amp; BRASS</h1>
 <p id="status">Open your private Show Prep link.</p>
 <script>
+// Pasting the private link over an open page only changes the fragment.
+addEventListener('hashchange',()=>location.reload());
 (async()=>{
   const fragment=location.hash.slice(1);
   if(!/^[a-f0-9]{64}$/.test(fragment))return;
