@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Walnut &amp; Brass</title>
+<style>
+body{margin:20vh 6%;font:16px Helvetica,Arial,sans-serif;text-align:center}
+h1{font-size:17px;letter-spacing:.16em}p{color:#555}
+</style>
+<h1>WALNUT &amp; BRASS</h1>
+<p id="status">Open your private Show Prep link.</p>
+<script>
+(async()=>{
+  const fragment=location.hash.slice(1);
+  if(!/^[a-f0-9]{64}$/.test(fragment))return;
+  const status=document.getElementById('status');
+  status.textContent='Opening Show Prep…';
+  try{
+    const bytes=Uint8Array.from(fragment.match(/../g),s=>parseInt(s,16));
+    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+    const response=await fetch('show.bin',{cache:'no-store',redirect:'error',credentials:'omit'});
+    if(!response.ok)throw Error();
+    const file=new Uint8Array(await response.arrayBuffer());
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(0,12)},key,file.slice(12));
+    const html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
+    document.open();
+    document.write(html);
+    document.close();
+  }catch{
+    status.textContent='Could not open Show Prep. Check your connection and reopen the original link.';
+  }
+})();
+</script>
+</html>
