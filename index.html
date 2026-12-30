@@ -22,7 +22,9 @@ addEventListener('hashchange',()=>location.reload());
   try{
     const bytes=Uint8Array.from(fragment.match(/../g),s=>parseInt(s,16));
     const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
-    const response=await fetch('show.bin',{cache:'no-store',redirect:'error',credentials:'omit'});
+    // A cached shell can outlive a release. Give each open its own public cache key.
+    const version=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    const response=await fetch('show.bin?v='+version,{cache:'no-store',redirect:'error',credentials:'omit'});
     if(!response.ok)throw Error();
     const file=new Uint8Array(await response.arrayBuffer());
     const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(0,12)},key,file.slice(12));
