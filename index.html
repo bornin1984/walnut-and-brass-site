@@ -10,7 +10,7 @@ body{margin:20vh 6%;font:16px Helvetica,Arial,sans-serif;text-align:center}
 h1{font-size:17px;letter-spacing:.16em}p{color:#555}
 </style>
 <h1>WALNUT &amp; BRASS</h1>
-<p id="status">Open your private Show Prep link.</p>
+<p id="status">Open your private Walnut &amp; Brass link.</p>
 <script>
 // Pasting the private link over an open page only changes the fragment.
 addEventListener('hashchange',()=>location.reload());
@@ -18,7 +18,7 @@ addEventListener('hashchange',()=>location.reload());
   const fragment=location.hash.slice(1);
   if(!/^[a-f0-9]{64}$/.test(fragment))return;
   const status=document.getElementById('status');
-  status.textContent='Opening Show Prep…';
+  status.textContent='Opening Walnut &amp; Brass…';
   try{
     const bytes=Uint8Array.from(fragment.match(/../g),s=>parseInt(s,16));
     const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
@@ -31,7 +31,7 @@ addEventListener('hashchange',()=>location.reload());
     document.write(html);
     document.close();
   }catch{
-    status.textContent='Could not open Show Prep. Check your connection and reopen the original link.';
+    status.textContent='Could not open Walnut &amp; Brass. Check your connection and reopen the original link.';
   }
 })();
 </script>
