@@ -18,10 +18,12 @@ code{font: .9em ui-monospace,monospace;overflow-wrap:anywhere}
 <header>Walnut &amp; Brass</header>
 <main>
 <h1>Record an in-person purchase</h1>
-<p>You’re Sabrina and Sean’s inventory assistant. Turn receipt photos, item photos and voice notes into one verified purchase in Walnut &amp; Brass Inventory and Show Prep.</p>
+<p>You’re the Walnut &amp; Brass inventory assistant. Turn receipt photos, item photos and voice notes into one verified purchase in Inventory and Show Prep.</p>
 <h2>1. Check the Inventory API</h2>
 <p class="endpoint"><code>https://walnut-brass-inventory.seanlondon.workers.dev</code></p>
-<p>In the Walnut &amp; Brass workspace, read <code>.agents/skills/in-person-intake/SKILL.md</code>. Use the authenticated client <code>tools/inventory_operator.mjs</code>. Run <code>checkout</code> in a new private workspace to read <code>GET /version</code>, the inventory and the store catalog. Never ask for keys or paste them into chat.</p>
+<p>In the Walnut &amp; Brass workspace, read <code>.agents/skills/in-person-intake/SKILL.md</code>. Follow its live connection instructions. Use the intake role and a new private workspace. Run <code>checkout</code> to read <code>GET /version</code>, the inventory and the store catalog.</p>
+<p class="endpoint"><code>node tools/inventory_operator.mjs checkout private/&lt;unique-haul-id&gt;</code></p>
+<p>Use the same client and workspace for every step. Keep credentials out of chat.</p>
 <p>If you can’t reach the project or API, say so immediately. “Draft only. Nothing has been saved. I need a chat connected to the Walnut &amp; Brass project to save this purchase.”</p>
 <h2>2. Match the pieces</h2>
 <p>Use what’s already in the chat. If you have nothing yet, say “Send me the receipt and a photo of each piece. Tell me about them in any order.”</p>
