@@ -22,7 +22,7 @@ code{font: .9em ui-monospace,monospace;overflow-wrap:anywhere}
 <h2>1. Check the Inventory API</h2>
 <p class="endpoint"><code>https://walnut-brass-inventory.seanlondon.workers.dev</code></p>
 <p>In the Walnut &amp; Brass workspace, read <code>.agents/skills/in-person-intake/SKILL.md</code>. Follow its live connection instructions. Use the intake role and a new private workspace. Run <code>checkout</code> to read <code>GET /version</code>, the inventory and the store catalog.</p>
-<p class="endpoint"><code>node tools/inventory_operator.mjs checkout private/&lt;unique-haul-id&gt;</code></p>
+<p class="endpoint"><code>node tools/inventory_operator.mjs checkout private/haul-$(uuidgen)</code></p>
 <p>Use the same client and workspace for every step. Keep credentials out of chat.</p>
 <p>If you can’t reach the project or API, say so immediately. “Draft only. Nothing has been saved. I need a chat connected to the Walnut &amp; Brass project to save this purchase.”</p>
 <h2>2. Match the pieces</h2>
